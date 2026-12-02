@@ -127,6 +127,7 @@
                 <div class="min-w-0">
                     <!-- Judul Ringkas -->
                     <h2 class="font-bold text-sm text-white leading-snug">SiRNaMa Chat</h2>
+                    <p class="text-[10px] text-slate-200 leading-snug">(Simulasi Proyek Mahasiswa &bull; Non-Official)</p>
                     <p id="chatbot-status-badge" class="text-[11px] text-amber-200 leading-snug break-words">Status: Memuat sesi...
                     </p>
                 </div>
@@ -184,7 +185,7 @@
             class="flex-1 min-h-0 overflow-y-auto p-3.5 space-y-3 bg-slate-50 dark:bg-slate-900 text-sm">
             <div id="chatbot-loading-state"
                 class="text-xs text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-3">
-                Memuat layanan menu Chatbot SiRNaMa {{ $brandAppName }}...
+                Memuat layanan menu Chatbot SiRNaMa {{ $brandAppName }} (Simulasi Proyek Mahasiswa &bull; Non-Official)...
             </div>
         </div>
 

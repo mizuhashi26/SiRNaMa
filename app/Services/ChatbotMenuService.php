@@ -307,7 +307,8 @@ class ChatbotMenuService
     public function buildMainMenuText(): string
     {
         $institution = $this->getInstitutionName();
-        return "Halo! Selamat datang di SiRNaMa - Layanan Informasi Mahasiswa {$institution}.\n\n"
+        return "*[Simulasi Proyek Mahasiswa - Bukan Layanan Resmi UNPAM]*\n\n"
+            . "Halo! Selamat datang di SiRNaMa - Layanan Informasi Mahasiswa {$institution}.\n\n"
             . "Silakan pilih menu layanan dengan mengetik angka atau menekan tombol di bawah:\n"
             . "1. Informasi Kampus\n"
             . "2. Informasi Pembayaran\n"

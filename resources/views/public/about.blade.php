@@ -180,6 +180,24 @@
         </div>
 
         <!-- Penjelasan Studi Kasus & Catatan Transparansi -->
+        <section aria-labelledby="heading-student-project"
+            class="bg-slate-50 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700 rounded-2xl p-6 sm:p-8 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
+                <h3 id="heading-student-project" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                    Tentang Pengembangan Sistem (Proyek Mahasiswa)
+                </h3>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-600">
+                    Non-Official &bull; Simulasi Akademik
+                </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                Aplikasi SiRNaMa ini dikembangkan secara mandiri oleh mahasiswa Program Studi Sistem Informasi Universitas Pamulang sebagai implementasi tugas pengembangan sistem CRM, integrasi WhatsApp Gateway, dan layanan bantuan terpadu. Seluruh alur portal web, reminder, serta nomor WhatsApp pada sistem ini bersifat simulasi dan non-komersial, bukan kanal layanan resmi administrasi kampus.
+            </p>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+                Untuk informasi resmi akademik maupun administrasi Universitas Pamulang, silakan merujuk langsung ke situs resmi
+                <a href="https://unpam.ac.id" target="_blank" rel="noopener noreferrer" class="font-semibold text-unpam-navy dark:text-slate-200 underline hover:opacity-80">unpam.ac.id</a>.
+            </p>
+        </section>
 
 
         <!-- Call to Action -->

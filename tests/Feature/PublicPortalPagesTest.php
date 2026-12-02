@@ -141,5 +141,41 @@ class PublicPortalPagesTest extends TestCase
         $this->assertFileExists($googleFile);
         $this->assertSame('google-site-verification: googlecbb8cd52a43470c8.html', trim((string) file_get_contents($googleFile)));
     }
+
+    public function test_public_pages_about_and_chatbots_show_non_official_academic_disclaimer(): void
+    {
+        $home = $this->get(route('public.index'));
+        $home->assertOk();
+        $home->assertSee('id="public-disclaimer-modal"', false);
+        $home->assertSee('sirnama_disclaimer_ack', false);
+        $home->assertSee('Informasi Portal Simulasi Akademik');
+        $home->assertSee('Mengerti, Lanjutkan');
+        $home->assertSee('https://unpam.ac.id', false);
+        $home->assertSee('Proyek Akademik Mahasiswa (Non-Official)');
+        $home->assertSee('Bukan situs resmi Universitas Pamulang.');
+        $home->assertSee('(Simulasi Proyek Mahasiswa');
+
+        $about = $this->get(route('public.about'));
+        $about->assertOk();
+        $about->assertSee('Tentang Pengembangan Sistem (Proyek Mahasiswa)');
+
+        $webChat = $this->getJson(route('webchat.session'));
+        $webChat->assertOk();
+        $this->assertStringStartsWith(
+            '*[Simulasi Proyek Mahasiswa - Bukan Layanan Resmi UNPAM]*',
+            (string) $webChat->json('messages.0.message')
+        );
+
+        $waRes = $this->postJson(route('webhook.fonnte'), [
+            'sender' => '6281234500111',
+            'message' => 'halo',
+            'name' => 'Pengunjung',
+        ]);
+        $waRes->assertOk();
+        $this->assertStringStartsWith(
+            '*[Simulasi Proyek Mahasiswa - Bukan Layanan Resmi UNPAM]*',
+            (string) $waRes->json('bot_reply')
+        );
+    }
 }
 

@@ -177,9 +177,9 @@
     <footer id="public-main-footer" class="bg-slate-900 text-slate-200 border-t border-slate-800 mt-12">
         <div class="w-full max-w-7xl 2xl:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 2xl:px-12 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm">
             <div class="space-y-1 max-w-xl">
-                <p class="font-bold text-white">SiRNaMa &bull; {{ $brandAppName }}</p>
+                <p class="font-bold text-white">SiRNaMa &bull; Proyek Akademik Mahasiswa (Non-Official)</p>
                 <p class="text-slate-300">
-                    {{ $brandFooterText }}
+                    Simulasi Portal Informasi &amp; Layanan Mahasiswa — Bukan situs resmi Universitas Pamulang.
                 </p>
             </div>
             <div class="flex flex-wrap gap-3">
@@ -202,8 +202,87 @@
     <!-- Widget Chatbot Website Berbasis Menu -->
     @include('public.partials.chatbot-widget')
 
+    <!-- Modal Pemberitahuan Portal Simulasi Akademik (Sekali per Sesi Browser) -->
+    <div id="public-disclaimer-modal"
+         class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="public-disclaimer-title">
+        <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-2xl overflow-hidden">
+            <div class="bg-unpam-navy px-5 sm:px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-600">
+                        Non-Official &bull; Simulasi Akademik
+                    </span>
+                    <h2 id="public-disclaimer-title" class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                        Informasi Portal Simulasi Akademik
+                    </h2>
+                </div>
+            </div>
+            <div class="p-5 sm:p-6 space-y-5">
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    SiRNaMa merupakan proyek pengembangan sistem informasi oleh mahasiswa Program Studi Sistem Informasi Universitas Pamulang untuk keperluan pembelajaran dan evaluasi akademik. Portal web maupun layanan WhatsApp pada situs ini bersifat simulasi (Non-Official) dan bukan kanal resmi administrasi kampus. Untuk informasi resmi universitas, silakan kunjungi <span class="font-semibold text-slate-900 dark:text-white">unpam.ac.id</span>.
+                </p>
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <a href="https://unpam.ac.id"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+                        <span>Kunjungi unpam.ac.id</span>
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                    </a>
+                    <button type="button"
+                            id="public-disclaimer-ack-btn"
+                            class="min-h-[44px] inline-flex items-center justify-center px-5 py-2 rounded-xl bg-unpam-navy hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer">
+                        Mengerti, Lanjutkan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            // Modal pemberitahuan portal simulasi akademik (sekali per sesi browser)
+            const disclaimerModal = document.getElementById('public-disclaimer-modal');
+            const disclaimerAckBtn = document.getElementById('public-disclaimer-ack-btn');
+            const DISCLAIMER_KEY = 'sirnama_disclaimer_ack';
+
+            if (disclaimerModal && disclaimerAckBtn) {
+                let alreadyAck = false;
+                try {
+                    alreadyAck = sessionStorage.getItem(DISCLAIMER_KEY) === '1';
+                } catch (err) {
+                    alreadyAck = false;
+                }
+
+                if (!alreadyAck) {
+                    disclaimerModal.classList.remove('hidden');
+                    disclaimerAckBtn.focus();
+                }
+
+                function acknowledgeDisclaimer() {
+                    disclaimerModal.classList.add('hidden');
+                    try {
+                        sessionStorage.setItem(DISCLAIMER_KEY, '1');
+                    } catch (err) {
+                        // Abaikan jika storage diblokir browser
+                    }
+                }
+
+                disclaimerAckBtn.addEventListener('click', acknowledgeDisclaimer);
+                disclaimerModal.addEventListener('click', function (ev) {
+                    if (ev.target === disclaimerModal) {
+                        acknowledgeDisclaimer();
+                    }
+                });
+                document.addEventListener('keydown', function (ev) {
+                    if (ev.key === 'Escape' && !disclaimerModal.classList.contains('hidden')) {
+                        acknowledgeDisclaimer();
+                    }
+                });
+            }
+
             // Theme toggle mode malam / terang
             const themeBtn = document.getElementById('theme-toggle-btn');
             if (themeBtn) {
