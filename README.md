@@ -41,19 +41,43 @@ Platform CRM layanan akademik & kemahasiswaan terintegrasi WhatsApp Fonnte, Chat
 
 ---
 
-## 3. Cara Menjalankan Secara Lokal di Laragon
+## 3. Cara Instalasi & Menjalankan Secara Lokal di Laragon
 
-1. Pastikan modul **Apache** dan **MySQL** di Laragon aktif.
-2. Pasang dependensi dan lakukan migrasi + seeder:
+1. **Prasyarat & Clone Proyek:**
+   - Pastikan **Laragon** (Apache + MySQL + PHP `>= 8.2`, disarankan `8.3` atau `8.5`), **Composer**, dan **Node.js (npm)** sudah terpasang.
+   - Clone repositori ke direktori web Laragon, lalu masuk ke folder proyek:
+     ```powershell
+     git clone https://github.com/mizuhashi26/SiRNaMa.git C:\laragon\www\crm_layanan_mahasiswa
+     cd C:\laragon\www\crm_layanan_mahasiswa
+     ```
+2. **Aktifkan Layanan Laragon & Buat Database:**
+   - Jalankan modul **Apache** dan **MySQL** di Laragon (`Start All`).
+   - Buat database MySQL baru bernama `crm_layanan_mahasiswa` (melalui HeidiSQL / phpMyAdmin / MySQL CLI).
+3. **Konfigurasi Environment (`.env`):**
+   - Salin file `.env.example` menjadi `.env`, lalu sesuaikan konfigurasi database lokal (`DB_CONNECTION=mysql`, `DB_HOST=127.0.0.1`, `DB_PORT=3306`, `DB_DATABASE=crm_layanan_mahasiswa`, `DB_USERNAME=root`, `DB_PASSWORD=`):
+     ```powershell
+     Copy-Item .env.example .env
+     ```
+4. **Install Dependensi, Generate Key, Migrasi & Seeder:**
    ```powershell
    composer install
+   npm install
+   php artisan key:generate
    php artisan migrate --seed
    ```
-3. Kompilasi aset frontend:
+5. **Kompilasi Aset Frontend (Vite / Tailwind CSS):**
    ```powershell
    npm run build
    ```
-4. Jalankan scheduler reminder otomatis di background (opsional):
+6. **Buka Aplikasi di Browser Lokal:**
+   - **Cara 1 (Laragon Dev Server - disarankan):**
+     ```powershell
+     php artisan serve
+     ```
+     Akses di browser melalui `http://127.0.0.1:8000` (login admin: `http://127.0.0.1:8000/login`).
+   - **Cara 2 (Apache Laragon):**
+     Akses via `http://localhost/crm_layanan_mahasiswa/public/` (atau arahkan `DocumentRoot` Virtual Host Apache Laragon ke `C:/laragon/www/crm_layanan_mahasiswa/public` agar dapat diakses langsung lewat `http://crm_layanan_mahasiswa.test/`).
+7. **Jalankan Scheduler Reminder Otomatis (Opsional):**
    ```powershell
    php artisan schedule:work
    ```
